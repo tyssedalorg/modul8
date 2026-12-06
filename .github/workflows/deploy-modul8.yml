@@ -14,7 +14,7 @@ concurrency:
 
 defaults:
   run:
-    working-directory: tf/modul8    # her bor Terraform-rota
+    working-directory: ./modul8/tf   # her bor Terraform-rota
 
 env:
   ARM_USE_OIDC:        "true"
@@ -45,9 +45,7 @@ jobs:
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       - uses: hashicorp/setup-terraform@v3
       - run: |
-          terraform init \
-            -backend-config=backend.hcl \
-            -backend-config="key=modul8/dev/network.tfstate"
+          terraform init -backend-config=backend.hcl -backend-config="key=modul8/dev/network.tfstate"
       - run: terraform apply -auto-approve -var-file="dev.tfvars"
 
   
